@@ -202,8 +202,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .e-plan .e-obj{width:150px;margin:-64px 0 6px auto}
 .e-plan .e-peg{position:absolute;top:-20px;left:22px;font-size:13.5px;padding:9px 15px;border-radius:11px;rotate:-4deg;box-shadow:3px 3px 0 var(--tinta)}
 .e-precio{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;flex-wrap:wrap}
-.e-precio b{font-weight:800;font-size:52px;letter-spacing:-.05em;line-height:1}
+.e-precio b{font-weight:800;font-size:46px;letter-spacing:-.05em;line-height:1}
 .e-precio small{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.6}
+.e-precio small:first-child{flex-basis:100%;margin-bottom:-6px}
 .e-mes{font-weight:700;font-size:16px}.e-mes i{font-style:normal;font-weight:500;opacity:.65}
 .e-nota{font-size:12.5px;font-weight:500;opacity:.6;margin-top:4px}
 .e-chips{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
@@ -367,7 +368,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
   .e-pill{font-size:14.5px;padding:15px 22px}
   .e-cta .e-pill{flex:1 1 auto}
   .e-pegs .e-peg{font-size:15.5px;padding:12px 18px}
-  .e-precio b{font-size:46px}
+  .e-precio b{font-size:40px}
   .e-form-caja{border-radius:0;border:0;box-shadow:none;min-height:100vh;padding:26px 20px}
   .e-demo{min-height:0}
   .e-medida{padding:22px}
@@ -457,15 +458,16 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 <section class="e-w e-sec" id="planes" style="padding-top:20px">
   <span class="e-rot e-rv">Soluciones listas para usar</span>
   <h2 class="e-h2 e-rv">Bots prehechos, <span class="e-az">listos para trabajar.</span></h2>
-  <p class="e-lead e-rv">Tres bots preconfigurados. Pago único de implementación más mantenimiento mensual.</p>
+  <p class="e-lead e-rv">Tres bots preconfigurados, sin pago de implementación: una mensualidad fija que incluye el bot funcionando, el mantenimiento y el soporte.</p>
   <div class="e-planes">
     <article class="e-plan e-pop e-rv">
       <span class="e-peg">Más popular</span>
       <img class="e-obj" src="./img/n_bolsa.webp" alt="" loading="lazy" width="371" height="440"/>
       <h3 class="e-h3">Bot de ventas</h3>
       <p class="e-p">Convierte conversaciones en ventas trabajando tus leads 24/7, sin que tu equipo esté pendiente del celular.</p>
-      <div class="e-precio"><b>US$495</b><small>Estructura</small></div>
-      <div class="e-mes">+ US$99 <i>/ mes mantenimiento</i></div>
+      <div class="e-precio"><b>RD$16,500</b><small>al mes</small></div>
+      <div class="e-mes">Permanencia mínima de 3 meses</div>
+      <div class="e-nota">Precio más ITBIS</div>
       <div class="e-chips"><span>WhatsApp</span><span>Web</span><span>Gmail</span><span>OpenAI</span><span>Calendario</span><span>CRM</span></div>
       <details><summary>Cómo funciona</summary><ol class="e-pasos">
         <li><span><b>Recibe leads</b> de WhatsApp, web o formularios</span></li>
@@ -483,8 +485,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
       <img class="e-obj" src="./img/c2_mano.webp" alt="" loading="lazy" width="407" height="440"/>
       <h3 class="e-h3">Asistente virtual personal</h3>
       <p class="e-p">Tu asistente con IA que organiza tu día, tu correo y tus pendientes, como un secretario de confianza.</p>
-      <div class="e-precio"><small>Desde</small><b>US$500</b><small>Estructura</small></div>
-      <div class="e-mes">+ US$99 <i>/ mes mantenimiento</i></div>
+      <div class="e-precio"><small>Desde</small><b>RD$16,500</b><small>al mes</small></div>
+      <div class="e-mes">Permanencia mínima de 3 meses</div>
+      <div class="e-nota">Precio más ITBIS</div>
       <div class="e-chips"><span>WhatsApp</span><span>Gmail</span><span>OpenAI</span><span>Calendario</span></div>
       <details><summary>Cómo funciona</summary><ol class="e-pasos">
         <li><span><b>Le hablas por WhatsApp</b> como a una persona</span></li>
@@ -502,9 +505,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
       <img class="e-obj" src="./img/n_cartera.webp" alt="" loading="lazy" width="430" height="440"/>
       <h3 class="e-h3">Bot de cobranza</h3>
       <p class="e-p">Tu cobrador automático que recupera cartera por WhatsApp y correo, con el tono justo para cada deudor.</p>
-      <div class="e-precio"><b>US$755</b><small>Estructura</small></div>
-      <div class="e-mes">+ US$175 <i>/ mes mantenimiento</i></div>
-      <div class="e-nota">+ envíos de WhatsApp a consumo según volumen</div>
+      <div class="e-precio"><b>RD$20,000</b><small>al mes</small></div>
+      <div class="e-mes">Permanencia mínima de 6 meses</div>
+      <div class="e-nota">Precio más ITBIS · envíos de WhatsApp a consumo según volumen</div>
       <div class="e-chips"><span>WhatsApp Business</span><span>Gmail</span><span>OpenAI</span><span>CRM cartera</span></div>
       <details><summary>Cómo funciona</summary><ol class="e-pasos">
         <li><span><b>Lee tu cartera</b> de cuentas por cobrar cada día</span></li>
@@ -520,7 +523,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
     </article>
   </div>
   <div class="e-medida e-rv">
-    <p>¿Necesitas algo a la medida? También hacemos bots 100% personalizados.</p>
+    <p>¿Necesitas algo a la medida? Hacemos bots 100% personalizados, a partir de RD$15,000 al mes.</p>
     <button class="e-pill e-claro" onclick="openLead()">Cotizar bot personalizado</button>
   </div>
 </section>
@@ -1433,7 +1436,7 @@ html { scroll-behavior: smooth; }
       ]
     },
     precio_chico: {
-      bot: '🌱 Para emprendedores trabajamos con <strong>paquetes accesibles</strong>:<br><br>• Bot WhatsApp simple: proyectos puntuales<br>• Planes mensuales con soporte incluido<br>• Pago por implementación + setup<br><br>Cuéntanos por WhatsApp y te damos una cifra exacta para tu caso.',
+      bot: '🌱 Para emprendedores trabajamos con <strong>paquetes accesibles</strong>:<br><br>• Bot WhatsApp simple: proyectos puntuales<br>• Planes mensuales con soporte incluido<br>• Sin pago de implementación: una mensualidad fija<br><br>Cuéntanos por WhatsApp y te damos una cifra exacta para tu caso.',
       options: [
         { text: '📱 Quiero mi estimación', wa: 'Hola, soy emprendedor y quiero info de precios para mi proyecto' },
         { text: '🤖 Ver demo primero', next: 'demo' },
@@ -1457,7 +1460,7 @@ html { scroll-behavior: smooth; }
       ]
     },
     precio_rango: {
-      bot: '💡 Te lo aterrizo en general:<br><br>• <strong>Bots simples</strong>: desde $495 USD<br>• <strong>Sistemas medianos</strong>: $2,000 - $8,000<br>• <strong>Proyectos enterprise</strong>: $10,000+<br><br>Son rangos referenciales. Cada proyecto se cotiza según necesidad real.',
+      bot: '💡 Cobramos una mensualidad fija en pesos, sin pago de implementación:<br><br>• <strong>Bot de ventas</strong>: RD$16,500 al mes (mínimo 3 meses)<br>• <strong>Asistente personal</strong>: desde RD$16,500 al mes (mínimo 3 meses)<br>• <strong>Bot de cobranza</strong>: RD$20,000 al mes (mínimo 6 meses)<br>• <strong>A la medida</strong>: a partir de RD$15,000 al mes<br><br>Precios más ITBIS. Incluyen mantenimiento y soporte.',
       options: [
         { text: '📱 Cotización personalizada', wa: 'Hola, quiero una cotización personalizada de ElevatIA' },
         { text: '⬅️ Volver', next: 'start' }
