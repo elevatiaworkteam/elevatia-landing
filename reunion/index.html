@@ -264,7 +264,15 @@ footer img{height:16px}
 @media(max-width:899px){.usg>div:last-child{margin-top:24px}}
 .ok{padding:10px 0}.ok .chk{width:54px;height:54px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:26px;font-weight:800}
 .ok h3{font-size:26px;font-weight:800;letter-spacing:-.035em;margin-top:16px}.ok p{font-size:15px;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.5}
-</style></head><body>
+</style>
+<!-- Píxel de Meta «ElevatIA Web»: mide las visitas y los formularios de la campaña -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1475972461017841');
+fbq('track','PageView');
+</script>
+</head><body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1475972461017841&ev=PageView&noscript=1" alt=""></noscript>
 <nav class="nav"><img src="assets/logo_word_k.webp" alt="ElevatIA"><a href="#form">Agenda una llamada</a></nav>
 
 <header class="hero">
@@ -452,6 +460,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
       var r = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
       enviado = r.ok;
     } catch (err) { /* se resuelve abajo con WhatsApp */ }
+
+    // Meta cuenta el cliente potencial solo si el formulario llegó; si se fue por WhatsApp, queda como contacto.
+    if (typeof window.fbq === 'function') {
+      if (enviado) window.fbq('track', 'Lead', { content_name: 'Landing reunion', content_category: interes });
+      else window.fbq('track', 'Contact', { content_name: 'WhatsApp respaldo formulario' });
+    }
 
     if (!enviado) {
       var msg = 'Hola, quiero mi bot gratis el primer mes.\n\n*Nombre:* ' + datos.nombre + '\n*WhatsApp:* ' + datos.telefono + '\n*Empresa:* ' + datos.empresa + '\n*Me interesa:* ' + interes;
