@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuéntanos de tu negocio | ElevatIA</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Formulario de arranque de tu asistente de WhatsApp con ElevatIA.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000108;--blue:#2C3CA7;--sky:#08A0F7;--pur:#D917FC;--bg:#F1EEE7;--card:#FBFAF7;--line:#D9D4C9;--mute:#5E606B;--err:#B3261E;--g:linear-gradient(90deg,#08A0F7 0%,#2C3CA7 55%,#D917FC 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;padding-bottom:60px}
+a{color:inherit}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 18px}
+
+.barra{position:sticky;top:0;z-index:20;background:rgba(241,238,231,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.barra .in{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 18px;max-width:680px;margin:0 auto}
+.barra img{height:17px;display:block}
+.barra span{font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+
+.hero{padding:34px 0 8px}
+.hero .et{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.02em;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,11.5vw,74px);font-weight:900;letter-spacing:-.05em;line-height:.9;text-transform:uppercase}
+.hero h1 b{display:block;font-weight:900;width:fit-content;background:linear-gradient(90deg,#2C3CA7 0%,#7a2bd9 55%,#D917FC 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.hero p{margin-top:18px;font-size:17px;color:#23242c;max-width:34em}
+.hero .tips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.hero .tips span{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px}
+
+.sec{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px 20px 8px;margin-top:18px}
+.sec[hidden]{display:none}
+.sec > .n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
+.sec h2{margin-top:12px;font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.sec h2 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em;font-size:1.12em;margin:0 .05em}
+.sec > p{margin-top:6px;color:var(--mute);font-size:15px}
+.campo{margin:20px 0}
+.campo > label,.campo > .q{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.campo .op{font-weight:500;color:var(--mute);font-size:13px}
+.campo .ay{display:block;margin-top:3px;font-size:13.5px;color:var(--mute);font-weight:400}
+input[type=text],input[type=tel],input[type=email],input[type=url],textarea{width:100%;margin-top:9px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:112px;resize:vertical;line-height:1.4}
+textarea.alto{min-height:170px}
+input::placeholder,textarea::placeholder{color:#9b9a94}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(44,60,167,.13)}
+.campo.mal input,.campo.mal textarea{border-color:var(--err)}
+.campo .er{display:none;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--err)}
+.campo.mal .er{display:block}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chips span{display:block;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:10px 16px;transition:.15s}
+.chips input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible + span{box-shadow:0 0 0 4px rgba(44,60,167,.2)}
+
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tipo label{position:relative;cursor:pointer}
+.tipo input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.tipo .t{display:block;height:100%;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:16px 15px;transition:.15s}
+.tipo .t b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.tipo .t small{display:block;margin-top:4px;font-size:13.5px;color:var(--mute);line-height:1.3}
+.tipo input:checked + .t{background:var(--ink);border-color:var(--ink);color:#fff}
+.tipo input:checked + .t small{color:#c9cad3}
+.tipo input:focus-visible + .t{box-shadow:0 0 0 4px rgba(44,60,167,.2)}
+
+.nota{margin:18px 0 16px;border:1px dashed #b9b4a8;border-radius:16px;padding:13px 14px;font-size:14.5px;color:#23242c;background:#fff}
+.nota b{font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.fin{margin-top:22px}
+.enviar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;border:0;cursor:pointer;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:9px 9px 9px 26px;border-radius:99px}
+.enviar i{width:50px;height:50px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none}
+.enviar[disabled]{opacity:.6;cursor:default}
+.fin .leg{margin-top:12px;font-size:13px;color:var(--mute);text-align:center}
+.aviso{display:none;margin-top:14px;border:1.5px solid var(--err);background:#fff;border-radius:16px;padding:14px;font-size:15px}
+.aviso.ver{display:block}
+.aviso a{font-weight:700}
+
+.listo{display:none;text-align:left;padding:46px 0 20px}
+.listo.ver{display:block}
+.listo .ok{width:64px;height:64px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.listo h2{margin-top:20px;font-size:clamp(40px,11vw,66px);font-weight:900;letter-spacing:-.05em;line-height:.9;text-transform:uppercase}
+.listo p{margin-top:16px;font-size:17px;max-width:32em}
+.listo ol{margin:20px 0 0 0;list-style:none;counter-reset:p}
+.listo li{counter-increment:p;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line);font-size:16px}
+.listo li::before{content:counter(p);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.wa{margin-top:22px;display:inline-flex;align-items:center;justify-content:space-between;gap:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16.5px;padding:8px 8px 8px 24px;border-radius:99px}
+.wa i{width:44px;height:44px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none}
+.pie{margin-top:34px;font-size:12.5px;color:var(--mute);text-align:center}
+@media (max-width:420px){.tipo{grid-template-columns:1fr}}
+@media (min-width:700px){.sec{padding:30px 30px 12px}.hero{padding-top:54px}}
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <div class="in"><img src="../img/poster/logo_word_k.webp" alt="ElevatIA"><span id="cuenta">Formulario de arranque</span></div>
+  <div class="prog"><i id="prog"></i></div>
+</div>
+
+<main class="wrap">
+
+<header class="hero" id="hero">
+  <div class="et">Formulario de arranque · tu asistente de WhatsApp</div>
+  <h1>Cuéntanos <span class="serif" style="text-transform:none;font-size:1.08em;margin-left:.1em">de</span> <b>tu negocio</b></h1>
+  <p>Con lo que escribas aquí le enseñamos a tu asistente cómo es tu negocio, qué vendes y cómo atiendes. Mientras más detalle, mejor contesta.</p>
+  <div class="tips"><span>Puedes llenarlo desde el celular</span><span>Se guarda solo mientras escribes</span><span>Lo que no sepas, déjalo en blanco</span></div>
+</header>
+
+<form id="f" novalidate>
+<div class="hp" aria-hidden="true"><label>No llenar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+
+<section class="sec" data-sec>
+  <span class="n">1</span>
+  <h2>¿Qué asistente <em>vas a usar?</em></h2>
+  <p>Así te hacemos solo las preguntas que aplican.</p>
+  <div class="campo" data-req="radio" data-name="tipo_bot">
+    <div class="tipo">
+      <label><input type="radio" name="tipo_bot" value="Bot de ventas"><span class="t"><b>Bot de ventas</b><small>Responde, da precios y toma pedidos o citas.</small></span></label>
+      <label><input type="radio" name="tipo_bot" value="Bot de cobranza"><span class="t"><b>Bot de cobranza</b><small>Recuerda los pagos y da seguimiento a quien debe.</small></span></label>
+    </div>
+    <span class="er">Elige una opción para continuar.</span>
+  </div>
+</section>
+
+<section class="sec" data-sec>
+  <span class="n">2</span>
+  <h2>Tu <em>negocio</em></h2>
+  <p>Lo básico para que el asistente sepa a quién representa.</p>
+  <div class="campo" data-req><label for="negocio">¿Cómo se llama tu negocio?</label><input id="negocio" name="negocio" type="text" autocomplete="organization"><span class="er">Escribe el nombre del negocio.</span></div>
+  <div class="campo" data-req><label for="rubro">¿A qué se dedica?</label><input id="rubro" name="rubro" type="text" placeholder="Ej: salón de belleza, ferretería"><span class="er">Cuéntanos a qué se dedica.</span></div>
+  <div class="campo"><label for="ubicacion">Dirección o zona <span class="op">(opcional)</span><span class="ay">Si no tienes local, escribe «solo en línea».</span></label><input id="ubicacion" name="ubicacion" type="text"></div>
+  <div class="campo" data-req><label for="horario">Horario de atención</label><input id="horario" name="horario" type="text" placeholder="Ej: lunes a sábado, todo el día"><span class="er">Escribe tu horario.</span></div>
+  <div class="campo"><label for="redes">Instagram o página web <span class="op">(opcional)</span></label><input id="redes" name="redes" type="text" placeholder="@tunegocio"></div>
+  <div class="campo" data-req="tel"><label for="whatsapp_negocio">WhatsApp del negocio<span class="ay">El número donde el asistente va a atender a tus clientes.</span></label><input id="whatsapp_negocio" name="whatsapp_negocio" type="tel" inputmode="tel" autocomplete="off" placeholder="809 000 0000"><span class="er">Escribe un número de WhatsApp válido.</span></div>
+  <div class="campo"><span class="q">Ese número, ¿dónde está hoy?</span>
+    <div class="chips">
+      <label><input type="radio" name="whatsapp_tipo" value="WhatsApp normal"><span>WhatsApp normal</span></label>
+      <label><input type="radio" name="whatsapp_tipo" value="WhatsApp Business"><span>WhatsApp Business</span></label>
+      <label><input type="radio" name="whatsapp_tipo" value="Es un número nuevo"><span>Es un número nuevo</span></label>
+    </div>
+  </div>
+  <div class="campo"><span class="q">¿El negocio tiene página de Facebook?<span class="ay">Hace falta para conectar el WhatsApp oficial. Si no tienes, la creamos contigo.</span></span>
+    <div class="chips">
+      <label><input type="radio" name="facebook_pagina" value="Sí"><span>Sí</span></label>
+      <label><input type="radio" name="facebook_pagina" value="No"><span>No</span></label>
+      <label><input type="radio" name="facebook_pagina" value="No sé"><span>No sé</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-sec>
+  <span class="n">3</span>
+  <h2>¿Con quién <em>hablamos?</em></h2>
+  <p>La persona que nos puede aclarar dudas mientras lo armamos.</p>
+  <div class="campo" data-req><label for="contacto_nombre">Tu nombre y apellido</label><input id="contacto_nombre" name="contacto_nombre" type="text" autocomplete="name"><span class="er">Escribe tu nombre.</span></div>
+  <div class="campo" data-req="tel"><label for="contacto_whatsapp">Tu WhatsApp</label><input id="contacto_whatsapp" name="contacto_whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="809 000 0000"><span class="er">Escribe un número de WhatsApp válido.</span></div>
+  <div class="campo" data-req="correo-op"><label for="contacto_correo">Tu correo <span class="op">(opcional)</span></label><input id="contacto_correo" name="contacto_correo" type="email" autocomplete="email"><span class="er">Revisa el correo; parece incompleto.</span></div>
+</section>
+
+<!-- ===== SOLO BOT DE VENTAS ===== -->
+<section class="sec" data-sec data-bot="ventas" hidden>
+  <span class="n">4</span>
+  <h2>Lo que <em>vendes</em></h2>
+  <p>De aquí salen las respuestas cuando pregunten «¿qué tienen?» y «¿cuánto cuesta?».</p>
+  <div class="campo" data-req><label for="productos">Tus productos o servicios, con sus precios<span class="ay">Uno por línea. Si son muchos, escribe los principales y mándanos la lista completa por WhatsApp al terminar.</span></label><textarea id="productos" name="productos" class="alto" placeholder="Producto o servicio — precio"></textarea><span class="er">Escribe al menos tus productos o servicios principales.</span></div>
+  <div class="campo"><label for="catalogo_enlace">¿Tienes catálogo, menú o lista de precios en línea? <span class="op">(opcional)</span><span class="ay">Pega el enlace aquí.</span></label><input id="catalogo_enlace" name="catalogo_enlace" type="text" inputmode="url" placeholder="https://"></div>
+  <div class="campo"><label for="mas_pedido">¿Qué es lo que más te piden? <span class="op">(opcional)</span></label><input id="mas_pedido" name="mas_pedido" type="text"></div>
+  <div class="campo"><span class="q">¿Cada cuánto cambian tus precios o lo que tienes disponible?</span>
+    <div class="chips">
+      <label><input type="radio" name="cambia_precios" value="Casi nunca"><span>Casi nunca</span></label>
+      <label><input type="radio" name="cambia_precios" value="Cada semana"><span>Cada semana</span></label>
+      <label><input type="radio" name="cambia_precios" value="Casi todos los días"><span>Casi todos los días</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-sec data-bot="ventas" hidden>
+  <span class="n">5</span>
+  <h2>Cómo se <em>compra</em></h2>
+  <p>Para que el asistente lleve al cliente hasta el final sin enredarlo.</p>
+  <div class="campo"><span class="q">Formas de pago que aceptas</span>
+    <div class="chips">
+      <label><input type="checkbox" name="pagos" value="Efectivo"><span>Efectivo</span></label>
+      <label><input type="checkbox" name="pagos" value="Transferencia"><span>Transferencia</span></label>
+      <label><input type="checkbox" name="pagos" value="Tarjeta"><span>Tarjeta</span></label>
+      <label><input type="checkbox" name="pagos" value="Enlace de pago"><span>Enlace de pago</span></label>
+    </div>
+    <input name="pagos_detalle" type="text" placeholder="Algún detalle (opcional)" aria-label="Detalle de las formas de pago">
+  </div>
+  <div class="campo"><label for="pago_datos">Si aceptas transferencia, ¿a qué cuenta? <span class="op">(opcional)</span><span class="ay">Los mismos datos que hoy le envías al cliente para que te pague.</span></label><textarea id="pago_datos" name="pago_datos"></textarea></div>
+  <div class="campo"><span class="q">¿Cómo recibe el cliente lo que compra?</span>
+    <div class="chips">
+      <label><input type="checkbox" name="entrega" value="Envío a domicilio"><span>Envío a domicilio</span></label>
+      <label><input type="checkbox" name="entrega" value="Recogida en el local"><span>Recogida en el local</span></label>
+      <label><input type="checkbox" name="entrega" value="Servicio en el local"><span>Servicio en el local</span></label>
+      <label><input type="checkbox" name="entrega" value="Servicio a domicilio"><span>Servicio a domicilio</span></label>
+    </div>
+    <input name="entrega_detalle" type="text" placeholder="Zonas y costo del envío" aria-label="Zonas y costo de envío">
+  </div>
+  <div class="campo"><span class="q">¿Trabajas con citas o reservas?</span>
+    <div class="chips">
+      <label><input type="radio" name="citas" value="Sí"><span>Sí</span></label>
+      <label><input type="radio" name="citas" value="No"><span>No</span></label>
+    </div>
+    <input name="citas_detalle" type="text" placeholder="¿Cómo las agendas hoy?" aria-label="Cómo agendas las citas">
+  </div>
+  <div class="campo"><span class="q">Cuando el cliente ya quiere comprar, ¿qué debe hacer el asistente?</span>
+    <div class="chips">
+      <label><input type="radio" name="cierre" value="Tomar el pedido completo y avisarnos"><span>Tomar el pedido y avisarnos</span></label>
+      <label><input type="radio" name="cierre" value="Agendar la cita o visita"><span>Agendar la cita o visita</span></label>
+      <label><input type="radio" name="cierre" value="Pasar la conversación a una persona"><span>Pasarlo a una persona</span></label>
+    </div>
+  </div>
+  <div class="campo"><label for="datos_cliente">¿Qué datos le pides al cliente para tomar el pedido o la cita? <span class="op">(opcional)</span></label><input id="datos_cliente" name="datos_cliente" type="text" placeholder="Ej: nombre, dirección, fecha"></div>
+  <div class="campo"><span class="q">Si el cliente deja de responder, ¿el asistente le vuelve a escribir?</span>
+    <div class="chips">
+      <label><input type="radio" name="seguimiento" value="Sí"><span>Sí</span></label>
+      <label><input type="radio" name="seguimiento" value="No"><span>No</span></label>
+    </div>
+  </div>
+  <div class="campo"><label for="objeciones">Cuando un cliente duda o dice que está caro, ¿qué le respondes? <span class="op">(opcional)</span><span class="ay">Tus mejores respuestas de vendedor. El asistente las va a usar.</span></label><textarea id="objeciones" name="objeciones"></textarea></div>
+  <div class="campo"><label for="politicas">Reglas que el cliente debe saber <span class="op">(opcional)</span><span class="ay">Devoluciones, garantías, apartados, pedidos mínimos, anticipos.</span></label><textarea id="politicas" name="politicas"></textarea></div>
+</section>
+
+<!-- ===== SOLO BOT DE COBRANZA ===== -->
+<section class="sec" data-sec data-bot="cobranza" hidden>
+  <span class="n">4</span>
+  <h2>Lo que <em>cobras</em></h2>
+  <p>Para que el asistente sepa de qué le habla a cada cliente.</p>
+  <div class="campo" data-req><label for="cobra_que">¿Qué cobras?</label><input id="cobra_que" name="cobra_que" type="text" placeholder="Ej: mensualidades, cuotas, facturas"><span class="er">Cuéntanos qué cobras.</span></div>
+  <div class="campo"><label for="cobra_cantidad">¿A cuántos clientes les cobras, más o menos? <span class="op">(opcional)</span></label><input id="cobra_cantidad" name="cobra_cantidad" type="text"></div>
+  <div class="campo"><span class="q">¿Dónde llevas la lista de clientes y lo que debe cada uno?</span>
+    <div class="chips">
+      <label><input type="radio" name="cobra_lista" value="Excel o Google Sheets"><span>Excel o Google Sheets</span></label>
+      <label><input type="radio" name="cobra_lista" value="Un sistema"><span>Un sistema</span></label>
+      <label><input type="radio" name="cobra_lista" value="Cuaderno o a mano"><span>Cuaderno o a mano</span></label>
+    </div>
+    <input name="cobra_lista_detalle" type="text" placeholder="Si es un sistema, ¿cuál?" aria-label="Nombre del sistema">
+  </div>
+  <div class="campo"><span class="q">¿Cuándo debe escribirle al cliente?</span>
+    <div class="chips">
+      <label><input type="checkbox" name="cobra_cuando" value="Antes de la fecha de pago"><span>Antes de la fecha de pago</span></label>
+      <label><input type="checkbox" name="cobra_cuando" value="El mismo día"><span>El mismo día</span></label>
+      <label><input type="checkbox" name="cobra_cuando" value="Después, si se atrasa"><span>Después, si se atrasa</span></label>
+    </div>
+    <input name="cobra_frecuencia" type="text" placeholder="¿Cada cuánto insistimos si no paga?" aria-label="Cada cuánto insistir">
+  </div>
+</section>
+
+<section class="sec" data-sec data-bot="cobranza" hidden>
+  <span class="n">5</span>
+  <h2>Cómo te <em>pagan</em></h2>
+  <p>Lo que el asistente le dirá al cliente cuando pregunte cómo ponerse al día.</p>
+  <div class="campo" data-req><label for="cobra_pagos">¿Cómo y dónde puede pagar el cliente?<span class="ay">Formas de pago, bancos, enlace de pago o si paga en el local.</span></label><textarea id="cobra_pagos" name="cobra_pagos"></textarea><span class="er">Escribe cómo puede pagar el cliente.</span></div>
+  <div class="campo"><span class="q">Si el cliente pide más tiempo o un acuerdo de pago</span>
+    <div class="chips">
+      <label><input type="radio" name="cobra_acuerdos" value="Eso lo decide una persona"><span>Eso lo decide una persona</span></label>
+      <label><input type="radio" name="cobra_acuerdos" value="El asistente puede ofrecerlo"><span>El asistente puede ofrecerlo</span></label>
+    </div>
+    <input name="cobra_acuerdos_detalle" type="text" placeholder="¿Con qué condiciones?" aria-label="Condiciones del acuerdo de pago">
+  </div>
+  <div class="campo"><label for="cobra_mora">¿Cobras mora o recargo por atraso? <span class="op">(opcional)</span><span class="ay">Escribe cómo se calcula, para que el asistente lo explique igual que tú.</span></label><textarea id="cobra_mora" name="cobra_mora"></textarea></div>
+  <div class="campo"><label for="cobra_corte">¿Qué pasa si el cliente no paga? <span class="op">(opcional)</span><span class="ay">Ej: se suspende el servicio, pasa a un gestor. Solo lo que de verdad aplicas.</span></label><textarea id="cobra_corte" name="cobra_corte"></textarea></div>
+</section>
+
+<!-- ===== COMUNES ===== -->
+<section class="sec" data-sec>
+  <span class="n">6</span>
+  <h2>Lo que <em>siempre</em> preguntan</h2>
+  <p>Escribe la pregunta y lo que tú respondes. Como te salga.</p>
+  <div class="campo"><label for="faq">Preguntas frecuentes y sus respuestas</label><textarea id="faq" name="faq" class="alto" placeholder="Pregunta: ¿…?&#10;Respuesta: …"></textarea></div>
+</section>
+
+<section class="sec" data-sec>
+  <span class="n">7</span>
+  <h2>Cómo <em>habla</em> tu asistente</h2>
+  <p>Para que suene como tu negocio y no como un robot.</p>
+  <div class="campo"><span class="q">¿Cómo trata a los clientes?</span>
+    <div class="chips">
+      <label><input type="radio" name="trato" value="De usted"><span>De usted</span></label>
+      <label><input type="radio" name="trato" value="De tú"><span>De tú</span></label>
+    </div>
+  </div>
+  <div class="campo"><span class="q">El tono <span class="op">(elige los que quieras)</span></span>
+    <div class="chips">
+      <label><input type="checkbox" name="tono" value="Amable"><span>Amable</span></label>
+      <label><input type="checkbox" name="tono" value="Profesional"><span>Profesional</span></label>
+      <label><input type="checkbox" name="tono" value="Cercano"><span>Cercano</span></label>
+      <label><input type="checkbox" name="tono" value="Directo"><span>Directo</span></label>
+      <label><input type="checkbox" name="tono" value="Divertido"><span>Divertido</span></label>
+    </div>
+  </div>
+  <div class="campo"><span class="q">¿Usa emojis?</span>
+    <div class="chips">
+      <label><input type="radio" name="emojis" value="Sí, pocos"><span>Sí, pocos</span></label>
+      <label><input type="radio" name="emojis" value="No"><span>No</span></label>
+    </div>
+  </div>
+  <div class="campo"><span class="q">Idiomas en los que atiende</span>
+    <div class="chips">
+      <label><input type="checkbox" name="idiomas" value="Español" checked><span>Español</span></label>
+      <label><input type="checkbox" name="idiomas" value="Inglés"><span>Inglés</span></label>
+    </div>
+  </div>
+  <div class="campo"><label for="nombre_asistente">¿Le pones un nombre? <span class="op">(opcional)</span></label><input id="nombre_asistente" name="nombre_asistente" type="text"></div>
+</section>
+
+<section class="sec" data-sec>
+  <span class="n">8</span>
+  <h2>Límites y <em>avisos</em></h2>
+  <p>Hasta dónde llega el asistente y cuándo te pasa la conversación.</p>
+  <div class="campo"><label for="no_decir">¿Qué no debe decir ni prometer? <span class="op">(opcional)</span><span class="ay">Ej: descuentos, fechas de entrega, temas de los que solo habla una persona.</span></label><textarea id="no_decir" name="no_decir"></textarea></div>
+  <div class="campo"><label for="pasar_humano">¿Cuándo debe pasarle la conversación a una persona? <span class="op">(opcional)</span><span class="ay">Ej: quejas, pedidos grandes, clientes molestos.</span></label><textarea id="pasar_humano" name="pasar_humano"></textarea></div>
+  <div class="campo" data-req="tel"><label for="aviso_whatsapp">WhatsApp que recibe los avisos<span class="ay">Ahí te avisamos de cada pedido, cita, pago o cliente que pide hablar con alguien.</span></label><input id="aviso_whatsapp" name="aviso_whatsapp" type="tel" inputmode="tel" autocomplete="off" placeholder="809 000 0000"><span class="er">Escribe un número de WhatsApp válido.</span></div>
+  <div class="campo" data-req="correo-op"><label for="aviso_correo">Correo para los avisos <span class="op">(opcional)</span></label><input id="aviso_correo" name="aviso_correo" type="email"><span class="er">Revisa el correo; parece incompleto.</span></div>
+</section>
+
+<section class="sec" data-sec>
+  <span class="n">9</span>
+  <h2>Para <em>cerrar</em></h2>
+  <div class="campo"><label for="promos">Promociones u ofertas vigentes <span class="op">(opcional)</span><span class="ay">Di hasta cuándo aplican, para que el asistente no las ofrezca vencidas.</span></label><textarea id="promos" name="promos"></textarea></div>
+  <div class="campo"><label for="extra">¿Algo más que debamos saber? <span class="op">(opcional)</span></label><textarea id="extra" name="extra"></textarea></div>
+  <div class="nota"><b>Fotos, catálogos y listas en archivo:</b> al enviar te sale un botón para mandarlos por WhatsApp. Desde el celular es más fácil.</div>
+</section>
+
+<div class="fin">
+  <button class="enviar" id="enviar" type="submit"><span id="enviarTxt">Enviar mis respuestas</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+  <div class="aviso" id="aviso" role="alert"></div>
+  <p class="leg">Tus respuestas se usan solo para configurar tu asistente. <a href="../privacidad/">Política de privacidad</a></p>
+</div>
+</form>
+
+<section class="listo" id="listo" aria-live="polite">
+  <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>Listo, <span class="serif" style="text-transform:none;font-size:1.08em;margin-left:.06em">recibido</span></h2>
+  <p>Ya tenemos lo que necesitamos para armar el asistente de <b id="listoNegocio">tu negocio</b>.</p>
+  <ol>
+    <li>Revisamos tus respuestas y armamos el asistente.</li>
+    <li>Si nos falta algún dato, te escribimos por WhatsApp.</li>
+    <li>Te lo mostramos funcionando antes de conectarlo a tu número.</li>
+  </ol>
+  <a class="wa" id="wa" target="_blank" rel="noopener">Enviar fotos o catálogo por WhatsApp <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></i></a>
+</section>
+
+<p class="pie">ElevatIA · automatización e inteligencia artificial · www.elevatia.do</p>
+</main>
+
+<script>
+(function () {
+  var WEBHOOK = 'https://n8n.elevatia.do/webhook/arranque-bot';
+  var WA = '18098606379';
+  var CLAVE = 'elevatia-empezar-v1';
+
+  var f = document.getElementById('f');
+  var btn = document.getElementById('enviar');
+  var btnTxt = document.getElementById('enviarTxt');
+  var aviso = document.getElementById('aviso');
+  var prog = document.getElementById('prog');
+  var cuenta = document.getElementById('cuenta');
+
+  function tipo() {
+    var r = f.querySelector('input[name="tipo_bot"]:checked');
+    return r ? (r.value.indexOf('cobranza') > -1 ? 'cobranza' : 'ventas') : '';
+  }
+
+  // Muestra solo las secciones del bot elegido y las numera de corrido.
+  function pintar() {
+    var t = tipo(), n = 0;
+    f.querySelectorAll('[data-sec]').forEach(function (s) {
+      var b = s.getAttribute('data-bot');
+      s.hidden = !!b && b !== t;
+      if (!s.hidden) { n++; s.querySelector('.n').textContent = n; }
+    });
+    progreso();
+  }
+
+  function visibles(sel) {
+    return Array.prototype.filter.call(f.querySelectorAll(sel), function (c) { return !c.closest('[hidden]'); });
+  }
+
+  function lleno(c) {
+    var nombre = c.getAttribute('data-name');
+    if (nombre) return !!f.querySelector('input[name="' + nombre + '"]:checked');
+    var i = c.querySelector('input,textarea');
+    return !!(i && i.value.trim());
+  }
+
+  function progreso() {
+    var req = visibles('.campo[data-req]').filter(function (c) { return c.getAttribute('data-req') !== 'correo-op'; });
+    var ok = req.filter(lleno).length;
+    prog.style.width = (req.length ? Math.round(ok / req.length * 100) : 0) + '%';
+    cuenta.textContent = ok === req.length ? 'Listo para enviar' : 'Faltan ' + (req.length - ok) + ' obligatorias';
+  }
+
+  function soloDigitos(v) { return (v || '').replace(/\D/g, ''); }
+
+  function validar() {
+    var primero = null;
+    visibles('.campo[data-req]').forEach(function (c) {
+      var modo = c.getAttribute('data-req'), mal = false;
+      var i = c.querySelector('input:not([type=radio]):not([type=checkbox]),textarea');
+      if (modo === 'radio') mal = !lleno(c);
+      else if (modo === 'tel') mal = soloDigitos(i.value).length < 10;
+      else if (modo === 'correo-op') mal = !!i.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim());
+      else mal = !i.value.trim();
+      c.classList.toggle('mal', mal);
+      if (mal && !primero) primero = c;
+    });
+    return primero;
+  }
+
+  // Junta las respuestas: los grupos de casillas van como texto separado por comas.
+  function reunir() {
+    var d = {}, t = tipo();
+    Array.prototype.forEach.call(f.elements, function (el) {
+      if (!el.name || el.name === 'sitio_web') return;
+      var sec = el.closest('[data-bot]');
+      if (sec && sec.getAttribute('data-bot') !== t) return;
+      if (el.type === 'checkbox') { if (el.checked) d[el.name] = d[el.name] ? d[el.name] + ', ' + el.value : el.value; else if (!(el.name in d)) d[el.name] = ''; }
+      else if (el.type === 'radio') { if (el.checked) d[el.name] = el.value; else if (!(el.name in d)) d[el.name] = ''; }
+      else d[el.name] = el.value.trim();
+    });
+    return d;
+  }
+
+  // Guardado automático en el propio celular, para no perder lo escrito.
+  function guardar() {
+    try {
+      var s = {};
+      Array.prototype.forEach.call(f.elements, function (el) {
+        if (!el.name || el.name === 'sitio_web') return;
+        if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (s[el.name] = s[el.name] || []).push(el.value); }
+        else if (el.value) s[el.name] = el.value;
+      });
+      localStorage.setItem(CLAVE, JSON.stringify(s));
+    } catch (e) {}
+  }
+  function recuperar() {
+    try {
+      var s = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+      if (!s) return;
+      Array.prototype.forEach.call(f.elements, function (el) {
+        if (!el.name || !(el.name in s)) { if (el.name === 'idiomas' && s && !('idiomas' in s)) el.checked = false; return; }
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = s[el.name].indexOf(el.value) > -1;
+        else el.value = s[el.name];
+      });
+    } catch (e) {}
+  }
+
+  // Un enlace con ?bot=ventas o ?bot=cobranza llega con el tipo ya marcado.
+  function porEnlace() {
+    var m = /[?&]bot=(ventas|cobranza)/.exec(location.search);
+    if (!m) return;
+    var r = f.querySelector('input[name="tipo_bot"][value="Bot de ' + m[1] + '"]');
+    if (r) r.checked = true;
+  }
+
+  recuperar(); porEnlace(); pintar();
+
+  f.addEventListener('input', function (e) {
+    var c = e.target.closest('.campo'); if (c) c.classList.remove('mal');
+    progreso(); guardar();
+  });
+  f.addEventListener('change', function (e) {
+    if (e.target.name === 'tipo_bot') pintar();
+    progreso(); guardar();
+  });
+
+  function linkWA(texto) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(texto); }
+
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    aviso.classList.remove('ver');
+    var mal = validar();
+    if (mal) {
+      mal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var i = mal.querySelector('input,textarea'); if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, 350);
+      return;
+    }
+    var datos = reunir();
+    datos.fuente = 'elevatia-empezar';
+    datos.enviado_en = new Date().toISOString();
+    datos.sitio_web = f.elements.sitio_web.value;
+
+    btn.disabled = true; btnTxt.textContent = 'Enviando…';
+    var ok = false;
+    try {
+      var r = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+      var j = await r.json().catch(function () { return null; });
+      ok = r.ok && j && j.ok === true;
+    } catch (err) {}
+
+    if (!ok) {
+      btn.disabled = false; btnTxt.textContent = 'Intentar de nuevo';
+      aviso.innerHTML = 'No pudimos recibir tus respuestas. No se perdió nada: siguen guardadas aquí. Intenta de nuevo o <a target="_blank" rel="noopener" href="' +
+        linkWA('Hola, estoy llenando el formulario de arranque de mi asistente (' + datos.negocio + ') y no me deja enviarlo.') + '">avísanos por WhatsApp</a>.';
+      aviso.classList.add('ver');
+      return;
+    }
+
+    try { localStorage.removeItem(CLAVE); } catch (e2) {}
+    document.getElementById('listoNegocio').textContent = datos.negocio;
+    document.getElementById('wa').href = linkWA('Hola, acabo de llenar el formulario de arranque del asistente de ' + datos.negocio + '. Aquí les envío mis fotos, catálogo o lista de precios.');
+    f.hidden = true; document.getElementById('hero').hidden = true;
+    prog.style.width = '100%'; cuenta.textContent = 'Recibido';
+    document.getElementById('listo').classList.add('ver');
+    window.scrollTo({ top: 0 });
+  });
+})();
+</script>
+</body></html>
