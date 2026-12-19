@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrocomercial Consuelo · Demo del asistente de ventas</title>
+<meta name="description" content="Demo del asistente de ventas por WhatsApp preparado por ElevatIA para Electrocomercial Consuelo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../bot-demo/estilo.css">
+<style>:root{--fondo:#fff;--tinta:#1b1718;--gris:#6a6062;--linea:#e4dcdd;--marca:#b81f24;--toque:#fbe9e7;--texto:'Montserrat',Arial,sans-serif;--logo:800 22px 'Montserrat',Arial,sans-serif;--titulo:800 clamp(27px,2.8vw,41px)/1.12 'Montserrat',Arial,sans-serif;--sub:700 19px/1.3 'Montserrat',Arial,sans-serif}</style>
+</head>
+<body>
+<header class="cab"><div class="logo">Electrocomercial Consuelo</div><small>Demo preparado por ElevatIA</small></header>
+<section class="intro"><h1>Preguntan el precio por WhatsApp y salen con el pedido tomado.</h1><p>El asistente da el precio publicado, compara opciones, suma el pedido y toma los datos de entrega.</p></section>
+
+<main>
+  <section class="col-cat"><h2>Productos</h2><ul class="cat" id="cat"></ul><p class="nota">Precios tomados de las publicaciones de Instagram de la tienda. Los de Mabe e Indurama son de Black Friday: hay que confirmar si siguen vigentes.</p></section>
+  <section class="chat" aria-label="Conversación de WhatsApp">
+    <div class="chat-cab"><div class="avatar" id="avatar"></div><div><b id="nombre"></b><span id="estado">en línea</span></div><button type="button" id="reiniciar">Empezar de nuevo</button></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="envio" id="forma"><input id="campo" maxlength="600" autocomplete="off" placeholder="Escriba un mensaje" aria-label="Escriba un mensaje"><button id="enviar">Enviar</button></form>
+  </section>
+  <section>
+    <h2>Lo que recibe el equipo</h2>
+    <ol class="etapas" id="etapas"></ol>
+    <dl id="ficha"></dl>
+    <div class="aviso" id="aviso" hidden><b id="avisoT"></b><p id="avisoX"></p></div>
+    <div class="seg" id="seg"><h2>Si el cliente deja de responder</h2><p>El asistente retoma la conversación donde quedó. Converse un poco y pruébelo.</p><div><button type="button" data-h="24">A las 24 horas</button><button type="button" data-h="72">A las 72 horas</button></div></div>
+  </section>
+</main>
+<footer><p>La información sale del Instagram @electrocomercial_consuelo. Los pedidos, citas y avisos de esta página son simulados y no llegan al negocio. Las respuestas las genera un modelo de inteligencia artificial; use datos de ejemplo.</p></footer>
+<script>window.DEMO = {
+ "id": "consuelo",
+ "prefijo": "ECC",
+ "nombre": "Electrocomercial Consuelo",
+ "iniciales": "EC",
+ "saludo": "¡Saludos! Bienvenido a Electrocomercial Consuelo. Soy el asistente virtual de la tienda. ¿Qué está buscando para su hogar?",
+ "chips": [
+  "¿Qué estufas tienen?",
+  "¿Venden financiado?",
+  "Quiero el microondas Midea",
+  "¿Envían a Santo Domingo?"
+ ],
+ "campos": [
+  [
+   "productos",
+   "Productos"
+  ],
+  [
+   "total",
+   "Total"
+  ],
+  [
+   "pago",
+   "Pago"
+  ],
+  [
+   "entrega",
+   "Entrega"
+  ],
+  [
+   "nombre",
+   "Nombre"
+  ],
+  [
+   "telefono",
+   "Teléfono"
+  ]
+ ],
+ "etapas": [
+  "Escribió",
+  "Elige producto",
+  "Pedido completo",
+  "Pedido tomado"
+ ],
+ "avisoCierre": "Pedido nuevo",
+ "catalogo": [
+  [
+   "Estufa I&G",
+   "30 pulgadas, 6 quemadores",
+   "RD$18,495",
+   "Me interesa la estufa I&G de 30"
+  ],
+  [
+   "Estufa Mabe",
+   "30 pulgadas, precio de Black Friday",
+   "RD$26,495",
+   "Me interesa la estufa Mabe de 30"
+  ],
+  [
+   "Estufa Indurama",
+   "30 pulgadas, precio de Black Friday",
+   "RD$28,990",
+   "Me interesa la estufa Indurama"
+  ],
+  [
+   "Estufa Whirlpool",
+   "30 pulgadas",
+   "RD$34,500",
+   "Me interesa la estufa Whirlpool"
+  ],
+  [
+   "Microondas Midea",
+   "20 litros",
+   "RD$6,995",
+   "Quiero el microondas Midea de 20 litros"
+  ],
+  [
+   "Juego de comedor",
+   "Madera, sillas tapizadas",
+   "RD$38,795",
+   "Me interesa el juego de comedor"
+  ],
+  [
+   "Juegos de habitación",
+   "Al por mayor y al detalle",
+   "",
+   "¿Tienen juegos de habitación?"
+  ]
+ ]
+};</script>
+<script src="../bot-demo/motor.js"></script>
+</body>
+</html>

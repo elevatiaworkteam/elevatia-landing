@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reef &amp; Golf Residences · Demo del asistente de ventas</title>
+<meta name="description" content="Demo del asistente de ventas por WhatsApp preparado por ElevatIA para Reef &amp; Golf Residences.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../bot-demo/estilo.css">
+<style>:root{--fondo:#faf9f6;--tinta:#24231f;--gris:#6b685c;--linea:#dedbd0;--marca:#6f6a55;--toque:#eeebdf;--texto:'Montserrat',Arial,sans-serif;--logo:400 26px 'Arsenal',serif;--titulo:400 clamp(32px,3.5vw,52px)/1.08 'Arsenal',Georgia,serif;--sub:400 25px/1.2 'Arsenal',Georgia,serif;--track:-.01em}</style>
+</head>
+<body>
+<header class="cab"><div class="logo"><img src="https://reefandgolfresidences.com/wp-content/uploads/2025/07/LOGO-REEFGOLF-NEGRO.svg" alt="Reef &amp; Golf Residences"></div><small>Demo preparado por ElevatIA</small></header>
+<section class="intro"><h1>Cada interesado recibe respuesta, en su idioma, y llega calificado al asesor.</h1><p>El asistente informa, envía imágenes del proyecto, califica al comprador y deja solicitada la reunión.</p></section>
+<div class="foto-cab"><img src="https://reefandgolfresidences.com/wp-content/uploads/2025/07/BMA_CANA-RESORT_TERRAZA_C01.webp" alt="Piscina y fachada de Reef &amp; Golf Residences"></div>
+<main>
+  <section class="col-cat"><h2>Residencias</h2><ul class="cat" id="cat"></ul><p class="nota">Precios de partida y metrajes publicados en reefandgolfresidences.com. El plan de pagos y la fecha de entrega no están cargados: el asistente los deja para el asesor.</p></section>
+  <section class="chat" aria-label="Conversación de WhatsApp">
+    <div class="chat-cab"><div class="avatar" id="avatar"></div><div><b id="nombre"></b><span id="estado">en línea</span></div><button type="button" id="reiniciar">Empezar de nuevo</button></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="envio" id="forma"><input id="campo" maxlength="600" autocomplete="off" placeholder="Escriba un mensaje" aria-label="Escriba un mensaje"><button id="enviar">Enviar</button></form>
+  </section>
+  <section>
+    <h2>Lo que recibe el equipo</h2>
+    <ol class="etapas" id="etapas"></ol>
+    <dl id="ficha"></dl>
+    <div class="aviso" id="aviso" hidden><b id="avisoT"></b><p id="avisoX"></p></div>
+    <div class="seg" id="seg"><h2>Si el cliente deja de responder</h2><p>El asistente retoma la conversación donde quedó. Converse un poco y pruébelo.</p><div><button type="button" data-h="24">A las 24 horas</button><button type="button" data-h="72">A las 72 horas</button></div></div>
+  </section>
+</main>
+<footer><p>La información y las imágenes salen del sitio oficial de Reef &amp; Golf Residences. Los pedidos, citas y avisos de esta página son simulados y no llegan al negocio. Las respuestas las genera un modelo de inteligencia artificial; use datos de ejemplo.</p></footer>
+<script>window.DEMO = {
+ "id": "reef",
+ "prefijo": "RGR",
+ "nombre": "Reef & Golf Residences",
+ "iniciales": "R",
+ "saludo": "Bienvenido a Reef & Golf Residences, en Cap Cana. Soy el asistente virtual del proyecto. ¿Busca una residencia para vivir o para invertir?\n\nWe can also chat in English.",
+ "chips": [
+  "Vi el anuncio, ¿qué precios tienen?",
+  "Hi, I want to invest in Cap Cana",
+  "¿Me envía fotos?",
+  "¿Cuál es el plan de pagos?"
+ ],
+ "campos": [
+  [
+   "interes",
+   "Interés"
+  ],
+  [
+   "residencia",
+   "Residencia"
+  ],
+  [
+   "presupuesto",
+   "Presupuesto"
+  ],
+  [
+   "plazo",
+   "Plazo"
+  ],
+  [
+   "reunion",
+   "Reunión"
+  ],
+  [
+   "nombre",
+   "Nombre"
+  ],
+  [
+   "contacto",
+   "Contacto"
+  ],
+  [
+   "idioma",
+   "Idioma"
+  ]
+ ],
+ "etapas": [
+  "Escribió",
+  "Calificando",
+  "Reunión propuesta",
+  "Reunión solicitada"
+ ],
+ "avisoCierre": "Reunión por confirmar",
+ "fotos": {
+  "exterior": "https://reefandgolfresidences.com/wp-content/uploads/2025/07/Copia-de-exterior-general-1536x864.webp",
+  "terraza": "https://reefandgolfresidences.com/wp-content/uploads/2025/07/BMA_REEF-Y-GOLF_TIPOLOLGIA-2B_terrace_11-1.webp",
+  "sala": "https://reefandgolfresidences.com/wp-content/uploads/elementor/thumbs/BMA_REEF-Y-GOLF_TIPOLOLGIA-2B_living_C04_5-1-r9dlydx3e9fsfji37cn229x9gztah1ct7j377uf0js.webp",
+  "golf": "https://reefandgolfresidences.com/wp-content/uploads/elementor/thumbs/golf-1-r9dmkltqy9usvp86ggeki62izwanfgkdxi9embgzgo.webp",
+  "playa": "https://reefandgolfresidences.com/wp-content/uploads/2025/07/playas-cap-cana-1.webp"
+ },
+ "catalogo": [
+  [
+   "Garden Views",
+   "97.05 a 190.93 m²",
+   "Desde US$300,855",
+   "Me interesa Garden Views, ¿qué opciones tienen?"
+  ],
+  [
+   "Golf Views",
+   "110.25 a 218.25 m²",
+   "Desde US$341,775",
+   "Quiero información de Golf Views"
+  ],
+  [
+   "Pool & Lake Views",
+   "111.09 a 212.22 m²",
+   "Desde US$344,379",
+   "Me interesa Pool & Lake Views"
+  ],
+  [
+   "Amenidades",
+   "",
+   "",
+   "¿Qué amenidades tiene el proyecto?"
+  ],
+  [
+   "Ubicación",
+   "",
+   "",
+   "¿Dónde queda exactamente y qué hay cerca?"
+  ],
+  [
+   "CONFOTUR",
+   "",
+   "",
+   "¿El proyecto tiene CONFOTUR?"
+  ]
+ ]
+};</script>
+<script src="../bot-demo/motor.js"></script>
+</body>
+</html>
