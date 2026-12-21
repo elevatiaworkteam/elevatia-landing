@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reef &amp; Golf Residences · Demo del asistente de ventas</title>
-<meta name="description" content="Demo del asistente de ventas por WhatsApp preparado por ElevatIA para Reef &amp; Golf Residences.">
+<title>Reef &amp; Golf Residences · Demo de los asistentes de WhatsApp y llamadas</title>
+<meta name="description" content="Demo del asistente de WhatsApp y del asistente de llamadas preparado por ElevatIA para Reef &amp; Golf Residences.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arsenal:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../bot-demo/estilo.css">
+<link rel="stylesheet" href="../bot-demo/llamada.css">
 <style>:root{--fondo:#faf9f6;--tinta:#24231f;--gris:#6b685c;--linea:#dedbd0;--marca:#6f6a55;--toque:#eeebdf;--texto:'Montserrat',Arial,sans-serif;--logo:400 26px 'Arsenal',serif;--titulo:400 clamp(32px,3.5vw,52px)/1.08 'Arsenal',Georgia,serif;--sub:400 25px/1.2 'Arsenal',Georgia,serif;--track:-.01em}</style>
 </head>
 <body>
 <header class="cab"><div class="logo"><img src="https://reefandgolfresidences.com/wp-content/uploads/2025/07/LOGO-REEFGOLF-NEGRO.svg" alt="Reef &amp; Golf Residences"></div><small>Demo preparado por ElevatIA</small></header>
 <section class="intro"><h1>Cada interesado recibe respuesta, en su idioma, y llega calificado al asesor.</h1><p>El asistente informa, envía imágenes del proyecto, califica al comprador y deja solicitada la reunión.</p></section>
 <div class="foto-cab"><img src="https://reefandgolfresidences.com/wp-content/uploads/2025/07/BMA_CANA-RESORT_TERRAZA_C01.webp" alt="Piscina y fachada de Reef &amp; Golf Residences"></div>
-<main>
+<nav class="pestanas" aria-label="Asistentes"><a href="#whatsapp" class="si">Asistente de WhatsApp</a><a href="#llamadas">Asistente de llamadas</a></nav>
+<main id="panel-whatsapp">
   <section class="col-cat"><h2>Residencias</h2><ul class="cat" id="cat"></ul><p class="nota">Precios de partida y metrajes publicados en reefandgolfresidences.com. El plan de pagos y la fecha de entrega no están cargados: el asistente los deja para el asesor.</p></section>
   <section class="chat" aria-label="Conversación de WhatsApp">
     <div class="chat-cab"><div class="avatar" id="avatar"></div><div><b id="nombre"></b><span id="estado">en línea</span></div><button type="button" id="reiniciar">Empezar de nuevo</button></div>
@@ -31,7 +33,31 @@
     <div class="seg" id="seg"><h2>Si el cliente deja de responder</h2><p>El asistente retoma la conversación donde quedó. Converse un poco y pruébelo.</p><div><button type="button" data-h="24">A las 24 horas</button><button type="button" data-h="72">A las 72 horas</button></div></div>
   </section>
 </main>
-<footer><p>La información y las imágenes salen del sitio oficial de Reef &amp; Golf Residences. Los pedidos, citas y avisos de esta página son simulados y no llegan al negocio. Las respuestas las genera un modelo de inteligencia artificial; use datos de ejemplo.</p></footer>
+<main id="panel-llamadas" hidden>
+  <section class="lead">
+    <h2>Usted es el lead</h2>
+    <p class="lead-t">Pidió información hace un tiempo y dejó de responder. Escriba su nombre, conteste la llamada y hable con la asistente como lo haría un cliente.</p>
+    <form id="ll-forma"><label for="ll-nombre">Su nombre</label><input id="ll-nombre" maxlength="40" autocomplete="off" placeholder="Carlos"><button id="ll-llamar">Recibir la llamada</button></form>
+    <h3>Pruebe a decirle</h3>
+    <ul class="ideas" id="ll-ideas"></ul>
+    <p class="nota">Se habla por el micrófono del navegador, con un máximo de cuatro minutos. La conversación se guarda en texto 30 días; el audio no se graba.</p>
+  </section>
+  <section class="tel" id="ll-tarjeta" aria-label="Llamada">
+    <div class="pulso"><i id="ll-pulso"></i><b>R</b></div>
+    <strong>Reef &amp; Golf Residences</strong>
+    <p id="ll-estado" role="status"></p>
+    <div id="ll-texto"></div>
+    <div class="mandos" id="ll-entrante" hidden><button type="button" id="ll-rechazar">Rechazar</button><button type="button" id="ll-contestar">Contestar</button></div>
+    <div class="mandos" id="ll-curso" hidden><button type="button" id="ll-mudo" aria-pressed="false">Silenciar</button><button type="button" id="ll-colgar">Colgar</button></div>
+  </section>
+  <section>
+    <h2>Lo que recibe el asesor</h2>
+    <ol class="etapas" id="ll-etapas"></ol>
+    <dl id="ll-ficha"></dl>
+    <div class="aviso" id="ll-aviso" hidden><b id="ll-avisoT"></b><p id="ll-avisoX"></p></div>
+  </section>
+</main>
+<footer><p>La información y las imágenes salen del sitio oficial de Reef &amp; Golf Residences. Las reuniones y los avisos de esta página son simulados y no llegan al negocio. Las respuestas las genera un modelo de inteligencia artificial; use datos de ejemplo.</p></footer>
 <script>window.DEMO = {
  "id": "reef",
  "prefijo": "RGR",
@@ -132,5 +158,89 @@
  ]
 };</script>
 <script src="../bot-demo/motor.js"></script>
+<script>window.LLAMADA = {
+ "agente": "agent_4801mab1v6c6ee1v3nz7war73vgw",
+ "titulos": {
+  "whatsapp": [
+   "Cada interesado recibe respuesta, en su idioma, y llega calificado al asesor.",
+   "El asistente informa, envía imágenes del proyecto, califica al comprador y deja solicitada la reunión."
+  ],
+  "llamadas": [
+   "Los leads guardados reciben una llamada, y los interesados salen con reunión.",
+   "La asistente se presenta de parte de Reef & Golf, confirma si siguen buscando, resuelve dudas y le pasa el resumen al asesor."
+  ]
+ },
+ "campos": [
+  [
+   "nombre",
+   "Lead"
+  ],
+  [
+   "resultado",
+   "Resultado"
+  ],
+  [
+   "interes",
+   "Interés"
+  ],
+  [
+   "residencia",
+   "Residencia"
+  ],
+  [
+   "presupuesto",
+   "Presupuesto"
+  ],
+  [
+   "plazo",
+   "Plazo"
+  ],
+  [
+   "reunion",
+   "Reunión"
+  ],
+  [
+   "idioma",
+   "Idioma"
+  ],
+  [
+   "duracion",
+   "Duración"
+  ]
+ ],
+ "etapas": [
+  "Llamó",
+  "Contestó",
+  "Interés confirmado",
+  "Reunión solicitada"
+ ],
+ "avisos": {
+  "Reunión solicitada": "Lead recuperado, reunión por confirmar",
+  "Quiere que lo llamen después": "Volver a llamar",
+  "Quiere información por WhatsApp": "Seguir por WhatsApp",
+  "Ya no le interesa": "Cerrar el lead",
+  "Pide hablar con una persona": "Un asesor debe llamarlo",
+  "Número equivocado": "Número equivocado"
+ },
+ "ideas": [
+  [
+   "«Sí, todavía estoy buscando»",
+   "Califica y propone la reunión"
+  ],
+  [
+   "«¿Cuál es el plan de pagos?»",
+   "No lo inventa: lo deja para el asesor"
+  ],
+  [
+   "«Can we speak English?»",
+   "Cambia de idioma en la misma llamada"
+  ],
+  [
+   "«Ahora no puedo, llámeme otro día»",
+   "Lo anota y se despide"
+  ]
+ ]
+};</script>
+<script src="../bot-demo/llamada.js"></script>
 </body>
 </html>

@@ -1,0 +1,34 @@
+/* Demo de llamada. Usa las variables de color y letra de cada página */
+.pestanas{display:flex;gap:28px;padding:0 clamp(18px,4vw,52px);margin-top:18px;border-bottom:1px solid var(--linea)}
+.pestanas a{padding:12px 0;margin-bottom:-1px;color:var(--gris);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+.pestanas a.si{color:var(--tinta);border-color:var(--marca);font-weight:600}
+.lead-t{margin:0 0 16px;color:var(--gris);font-size:15.5px}
+.lead label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.lead input{width:100%;border:1px solid var(--linea);border-radius:8px;background:#fff;padding:12px 14px;font-size:16px}
+.lead form button{width:100%;margin-top:10px;border:0;border-radius:8px;background:var(--marca);color:#fff;padding:14px 18px;font-weight:600;cursor:pointer}
+.ideas{list-style:none;margin:10px 0 0;padding:0}
+.ideas li{border-top:1px solid var(--linea);padding:11px 0;font-size:15px}
+.ideas b{display:block;font-weight:600}
+.ideas span{color:var(--gris);font-size:13.5px}
+.lead h3{margin:26px 0 0;font:var(--sub);font-size:20px}
+.tel{background:#2b2a22;color:#f6f3e8;border-radius:14px;padding:30px clamp(18px,3vw,34px) 24px;display:flex;flex-direction:column;align-items:center;height:min(660px,78vh);min-height:520px;scroll-margin-top:16px}
+.pulso{position:relative;width:92px;height:92px;flex:none;display:grid;place-items:center;margin-bottom:14px}
+.pulso i{position:absolute;inset:0;border-radius:50%;background:#6f6a55;opacity:.55;transition:transform .09s linear}
+.pulso b{position:relative;width:76px;height:76px;border-radius:50%;background:#f6f3e8;color:#2b2a22;display:grid;place-items:center;font:400 34px 'Arsenal',Georgia,serif}
+.tel[data-fase=sonando] .pulso i{animation:ll 1.4s infinite}
+@keyframes ll{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.55);opacity:0}}
+.tel strong{font:400 27px/1.2 'Arsenal',Georgia,serif;text-align:center}
+#ll-estado{margin:4px 0 0;color:#cdc8b4;font-size:15px;text-align:center;font-variant-numeric:tabular-nums;max-width:38ch}
+#ll-texto{flex:1;min-height:0;width:100%;overflow-y:auto;margin:18px 0;display:flex;flex-direction:column;gap:8px}
+#ll-texto p{margin:0;max-width:86%;padding:9px 13px;border-radius:10px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#ll-texto .ia{align-self:flex-start;background:#3b3a2f}
+#ll-texto .yo{align-self:flex-end;background:#f6f3e8;color:#24231f}
+#ll-texto:empty::after{content:"Aquí se escribe la conversación mientras hablan.";margin:auto;color:#a9a48f;font-size:14.5px;text-align:center}
+.mandos{display:flex;gap:12px;width:100%;justify-content:center}
+.mandos button{border:0;border-radius:30px;padding:14px 26px;font-weight:600;cursor:pointer;color:#fff;min-width:138px}
+#ll-contestar{background:#2f8a4c}
+#ll-rechazar,#ll-colgar{background:#b3382c}
+#ll-mudo{background:#4a4839}
+.tel :focus-visible{outline-color:#f6f3e8}
+@media(max-width:1080px){#panel-llamadas{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}#panel-llamadas>:last-child{grid-column:1/-1}}
+@media(max-width:760px){#panel-llamadas{grid-template-columns:minmax(0,1fr)}.pestanas{gap:20px;font-size:15px}.tel{height:74vh;min-height:470px;scroll-margin-top:8px}.mandos button{min-width:0;flex:1;padding:14px 10px}}
