@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Copiar prompt | ElevatIA</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f1eee7;--ink:#00000a;--mute:#55555f;--card:#fff;--grad:linear-gradient(90deg,#0f6fd0,#2b3ca8 50%,#b312d6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:660px;margin:0 auto;padding:22px 16px 40px}
+.logo{display:block;width:122px;height:20px;margin:0 4px 22px}
+h1{margin:0 4px;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.sub{margin:6px 4px 18px;color:var(--mute);font-size:16px}
+.fic{background:var(--card);border-radius:22px;padding:20px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:60px;background:var(--grad);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:8px 22px;cursor:pointer}
+.go.ok{background:var(--ink)}
+.go svg{width:22px;height:22px;flex:none}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nota{margin:12px 0 14px;color:var(--mute);font-size:15px}
+pre{margin:0;background:var(--bg);border-radius:14px;padding:14px;font:14px/1.5 Inter,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.aviso{margin:0;font-size:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/img/logo.png" width="122" height="20" alt="ElevatIA">
+  <h1 id="tit">Prompt para el bot de prueba</h1>
+  <p class="sub" id="sub">Buscando el prompt…</p>
+  <div class="fic" id="caja" hidden>
+    <button class="go" id="copiar" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span id="txt">Copiar prompt</span>
+    </button>
+    <p class="nota" id="nota" role="status"></p>
+    <pre id="prompt"></pre>
+  </div>
+  <div class="fic" id="error" hidden>
+    <p class="aviso" id="msg"></p>
+  </div>
+</main>
+<script>
+{
+  const CONSULTA = 'https://n8n.elevatia.do/webhook/diagnostico-prompt';
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const id = (q.get('id') || '').trim(), k = (q.get('k') || '').trim();
+  let texto = '';
+
+  function falla(m) {
+    $('sub').textContent = 'No se pudo abrir';
+    $('msg').textContent = m;
+    $('error').hidden = false;
+  }
+
+  async function copiar() {
+    let ok = false;
+    try { await navigator.clipboard.writeText(texto); ok = true; } catch {}
+    if (!ok) {
+      /* navegadores dentro de apps de correo que no dan acceso al portapapeles moderno */
+      const t = document.createElement('textarea');
+      t.value = texto; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, texto.length);
+      try { ok = document.execCommand('copy'); } catch {}
+      t.remove();
+    }
+    $('copiar').classList.toggle('ok', ok);
+    $('txt').textContent = ok ? 'Copiado' : 'Copiar prompt';
+    $('nota').textContent = ok ? 'Ya está en el portapapeles. Pégalo en el bot.' : 'No se pudo copiar solo. Mantén presionado el texto de abajo y elige Copiar.';
+    if (ok) setTimeout(() => { $('copiar').classList.remove('ok'); $('txt').textContent = 'Copiar prompt'; }, 2500);
+  }
+
+  async function cargar() {
+    if (!/^DX-[A-Z0-9]{4,14}$/.test(id) || !/^[a-z0-9]{16,48}$/.test(k)) return falla('Este enlace está incompleto. Ábrelo de nuevo desde el correo del diagnóstico.');
+    let r;
+    try { r = await fetch(`${CONSULTA}?id=${encodeURIComponent(id)}&k=${encodeURIComponent(k)}`, {cache: 'no-store'}); }
+    catch { return falla('No hay conexión con el servidor. Revisa tu internet y vuelve a abrir el enlace. El prompt también está en el correo.'); }
+    let d = null;
+    try { d = await r.json(); } catch {}
+    if (!r.ok || !d || !d.ok || !d.prompt) return falla('Este enlace ya no está disponible. El prompt sigue en el correo del diagnóstico, debajo del botón.');
+    texto = d.prompt;
+    $('tit').textContent = d.negocio || 'Prompt para el bot de prueba';
+    $('sub').textContent = 'Prompt para su bot de prueba';
+    $('nota').textContent = /COMPLETAR: /.test(texto) ? 'Antes de usarlo, completa lo que está entre corchetes.' : 'Listo para pegar en el bot.';
+    $('prompt').textContent = texto;
+    $('caja').hidden = false;
+    $('copiar').addEventListener('click', copiar);
+  }
+  cargar();
+}
+</script>
+</body>
+</html>
