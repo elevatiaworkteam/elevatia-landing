@@ -264,6 +264,9 @@ footer img{height:16px}
 @media(max-width:899px){.usg>div:last-child{margin-top:24px}}
 .ok{padding:10px 0}.ok .chk{width:54px;height:54px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:26px;font-weight:800}
 .ok h3{font-size:26px;font-weight:800;letter-spacing:-.035em;margin-top:16px}.ok p{font-size:15px;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.5}
+.dx{position:relative;background:var(--bg);border-radius:24px;overflow:hidden;margin:0 -12px}
+.dx iframe{display:block;width:100%;height:620px;border:0}
+@media(min-width:900px){.dx{margin:0}}
 </style>
 <!-- Píxel de Meta «ElevatIA Web»: mide las visitas y los formularios de la campaña -->
 <script>
@@ -393,16 +396,8 @@ fbq('track','PageView');
 
 <div class="final" id="form">
   <img class="o" src="assets/esfera.webp" alt="">
-  <div><h2>Tu bot, <span class="serif">gratis</span> el primer mes</h2><p class="lead">Déjanos tus datos y te escribimos por WhatsApp en menos de 24 horas.</p></div>
-  <form id="formReunion" novalidate>
-    <label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" placeholder="Ej. Ana Pérez">
-    <label for="f-telefono">WhatsApp</label><input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="809 000 0000">
-    <label for="f-empresa">Empresa o @ de Instagram</label><input id="f-empresa" name="empresa" autocomplete="organization" placeholder="@tunegocio">
-    <label>¿Qué te interesa?</label>
-    <div class="chips"><span class="on">Bot de ventas</span><span>Bot de cobros</span><span>Landing page o web</span><span>Automatización a la medida</span></div>
-    <p class="err" id="formError" role="alert"></p>
-    <button class="send" id="formBoton" type="submit">Quiero mi bot gratis</button>
-  </form>
+  <div><h2>Tu bot, <span class="serif">gratis</span> el primer mes</h2><p class="lead">Cuéntanos cómo trabaja tu negocio y te escribimos por WhatsApp en menos de 24 horas.</p></div>
+  <div class="dx" id="dxCaja"><iframe id="dxMarco" src="/diagnostico/?embed=reunion" scrolling="no" title="Diagnóstico: 7 preguntas para saber qué puedes automatizar"></iframe></div>
 </div>
 <footer><img src="assets/logo_word_k.webp" alt="ElevatIA"><span>@elevatia.do · www.elevatia.do</span></footer>
 <script>
@@ -413,67 +408,29 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 
 <script>
+/* El diagnóstico vive en /diagnostico y aquí se muestra dentro de un marco. Desde adentro avisa
+   su altura, cada cambio de pregunta y cuándo llegaron las respuestas. */
 (function () {
-  var WEBHOOK = 'https://n8n.elevatia.do/webhook/leads-elevatia', WA = '18098606379';
-  var form = document.getElementById('formReunion'), error = document.getElementById('formError'), boton = document.getElementById('formBoton');
-  function avisa(texto, campo) { error.textContent = texto; error.classList.add('ver'); if (campo) campo.focus(); }
-
-  // Tocar un plan deja marcada esa opción en el formulario.
-  var porPlan = { 'Bot de ventas': 'Bot de ventas', 'Bot de cobros': 'Bot de cobros', 'Landing page y web': 'Landing page o web' };
-  function marca(nombre) {
-    form.querySelectorAll('.chips span').forEach(function (c) { c.classList.toggle('on', c.textContent.trim() === nombre); });
+  var marco = document.getElementById('dxMarco'), caja = document.getElementById('dxCaja'), contados = {}, cambio = 0;
+  // Si la pregunta nueva no cabe entera en la pantalla, la sube hasta dejar su inicio arriba.
+  function acomoda() {
+    var r = caja.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) window.scrollTo({ top: r.top + window.pageYOffset - 16, behavior: 'smooth' });
   }
-  document.querySelectorAll('a.pr2').forEach(function (a) {
-    a.addEventListener('click', function () { var n = porPlan[a.querySelector('h4').textContent.trim()]; if (n) marca(n); });
-  });
-  var medida = document.querySelector('a.custom2');
-  if (medida) medida.addEventListener('click', function () { marca('Automatización a la medida'); });
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    error.classList.remove('ver');
-    var v = function (n) { return form.elements[n].value.trim(); };
-    var elegido = form.querySelector('.chips span.on');
-    var interes = elegido ? elegido.textContent.trim() : '';
-
-    if (v('nombre').length < 3) return avisa('Escribe tu nombre y apellido.', form.elements.nombre);
-    if (v('telefono').replace(/\D/g, '').length < 10) return avisa('Escribe tu número de WhatsApp completo, con el código de área.', form.elements.telefono);
-    if (!v('empresa')) return avisa('Escribe el nombre de tu empresa o tu @ de Instagram.', form.elements.empresa);
-    if (!interes) return avisa('Elige una opción en «¿Qué te interesa?».');
-
-    var datos = {
-      nombre: v('nombre'),
-      correo: 'No se pide en esta landing',
-      telefono: v('telefono'),
-      empresa: v('empresa'),
-      descripcion: 'Le interesa: ' + interes + '. Viene por la oferta «bot gratis el primer mes» (cupón ELEVATIA-1MES). (Formulario de la landing /reunion)',
-      intereses: [interes],
-      fuente: 'elevatia-reunion',
-      timestamp: new Date().toISOString()
-    };
-
-    boton.disabled = true;
-    boton.textContent = 'Enviando…';
-
-    var enviado = false;
-    try {
-      var r = await fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
-      enviado = r.ok;
-    } catch (err) { /* se resuelve abajo con WhatsApp */ }
-
-    // Meta cuenta el cliente potencial solo si el formulario llegó; si se fue por WhatsApp, queda como contacto.
-    if (typeof window.fbq === 'function') {
-      if (enviado) window.fbq('track', 'Lead', { content_name: 'Landing reunion', content_category: interes });
-      else window.fbq('track', 'Contact', { content_name: 'WhatsApp respaldo formulario' });
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (e.origin !== location.origin || e.source !== marco.contentWindow || !m || m.dx !== true) return;
+    if (m.alto > 0) {
+      marco.style.height = Math.min(Math.ceil(m.alto), 6000) + 'px';
+      if (Date.now() - cambio < 1500) acomoda();
     }
-
-    if (!enviado) {
-      var msg = 'Hola, quiero mi bot gratis el primer mes.\n\n*Nombre:* ' + datos.nombre + '\n*WhatsApp:* ' + datos.telefono + '\n*Empresa:* ' + datos.empresa + '\n*Me interesa:* ' + interes;
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+    // Cambió de pregunta: la altura nueva llega un instante después, y ahí se acomoda otra vez.
+    if (m.paso) { cambio = Date.now(); setTimeout(acomoda, 200); }
+    // Meta cuenta el cliente potencial solo cuando las respuestas llegaron, y una vez por diagnóstico.
+    if (m.enviado === true && m.id && !contados[m.id] && typeof window.fbq === 'function') {
+      contados[m.id] = 1;
+      window.fbq('track', 'Lead', { content_name: 'Landing reunion', content_category: String(m.plan || '') });
     }
-
-    form.innerHTML = '<div class="ok"><div class="chk" aria-hidden="true">✓</div><h3>¡Listo! Ya recibimos tus datos.</h3><p>' +
-      (enviado ? 'Te escribiremos por WhatsApp en menos de 24 horas.' : 'Abrimos WhatsApp para que nos confirmes tus datos directamente.') + '</p></div>';
   });
 })();
 </script>

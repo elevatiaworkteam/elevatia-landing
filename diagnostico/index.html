@@ -120,6 +120,15 @@ summary::-webkit-details-marker{display:none}
 @media(min-width:980px){#app{grid-template-columns:minmax(0,58fr) minmax(0,42fr)}.form{padding-inline:40px;max-width:760px;padding-top:22px}.side{display:flex;align-self:start;position:sticky;top:0;height:100vh}.top img{width:128px}}
 @media(max-width:359px){.tile{font-size:13px}.fic dl{grid-template-columns:minmax(0,1fr)}.fic dd{border:0;padding-top:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* dentro de otra página (…/diagnostico/?embed=reunion): sin logo ni panel lateral, y tan alto como su contenido */
+html.embed{overflow:hidden}
+html.embed,html.embed body{height:auto}
+html.embed #app{min-height:0;grid-template-columns:minmax(0,1fr)}
+html.embed .side{display:none}
+html.embed .top img{display:none}
+html.embed .form{max-width:none;padding:12px 14px 0}
+html.embed .step{padding-bottom:10px}
+html.embed .foot{position:static;background:none;padding:8px 0 16px}
 </style>
 </head>
 <body>
@@ -157,6 +166,13 @@ const CONFIG = {
   }
 };
 const DEMO = !CONFIG.webhook;
+/* Dentro de otra página de elevatia.do (…/diagnostico/?embed=reunion): le avisa su altura, los cambios de pregunta
+   y cuándo llegó el lead, y deja escrito en el resumen de dónde vino. */
+const ORIGENES = {reunion: 'landing /reunion. Viene por la oferta «bot gratis el primer mes» (cupón ELEVATIA-1MES).'};
+const EMBED = window.parent !== window ? (new URLSearchParams(location.search).get('embed') || '') : '';
+const origen = () => Object.hasOwn(ORIGENES, EMBED) ? ORIGENES[EMBED] : '';
+const avisar = m => { if (EMBED) try { window.parent.postMessage({dx:true, ...m}, location.origin); } catch {} };
+if (EMBED) document.documentElement.classList.add('embed');
 
 const ICONS = {
   "arrow-left": "<path d=\"m12 19-7-7 7-7\"/> <path d=\"M19 12H5\"/>",
@@ -504,7 +520,7 @@ function preguntas(recs) {
 const quien = () => S.negocio || ctx().tipo;
 function resumen() {
   const c = ctx(), r = recomendar(), g = grupo(), pl = CONFIG.planes[planSugerido(r)];
-  return [`${S.negocio} (${c.tipo}${c.tipo === c.n ? '' : ', ' + c.n})`, `Contacto: ${S.nombre}, WhatsApp ${S.wa}`, `Grupo sugerido: ${g[0]}. ${g[1]}.`, '',
+  return [`${S.negocio} (${c.tipo}${c.tipo === c.n ? '' : ', ' + c.n})`, `Contacto: ${S.nombre}, WhatsApp ${S.wa}`, `Grupo sugerido: ${g[0]}. ${g[1]}.`, ...(origen() ? [`Origen: ${origen()}`] : []), '',
     `Le escriben por: ${S.canales.map(x => CANALES[x][0]).join(', ')}`, `Personas al día: ${VOL[S.vol][0]}`, `Le quita tiempo: ${S.dolores.map(d => DOLOR[d][1](c)[0]).join('; ')}`,
     `Lleva el control: ${HERR[S.her][0].toLowerCase()}${S.sistema ? ` (${S.sistema})` : ''}`, `Lo quiere: ${CUANDO[S.cuando][0].toLowerCase()}`, ...(una(S.oferta) ? [`Vende: ${S.oferta.trim().split(/\n+/).join('; ')}`] : []), ...(una(S.horario) ? [`Horario y zona: ${una(S.horario)}`] : []), '',
     'Automatizaciones sugeridas:', ...r.map((x, i) => `${i + 1}) ${x.n(c)} (${CONFIG.planes[x.p].nombre})`), '', `Plan para empezar: ${pl.nombre}, ${pl.precio}. ${pl.nota}`, '',
@@ -598,7 +614,7 @@ function pintar(foco) {
   if (S.paso === 'rubro') sugerir();
   if (fin) avisoEnvio();
   lado(); guardar();
-  if (foco) { window.scrollTo(0, 0); $('tit')?.focus({preventScroll:true}); }
+  if (foco) { window.scrollTo(0, 0); $('tit')?.focus({preventScroll:true}); avisar({paso:S.paso}); }
 }
 function ir(d) {
   const p = pasos(); S.paso = p[Math.max(0, Math.min(p.length - 1, p.indexOf(S.paso) + d))];
@@ -629,8 +645,10 @@ function avisoEnvio() {
 async function enviar() {
   if (DEMO || S.envio === 'bien' || S.envio === 'va') return;
   S.envio = 'va';
-  try { const r = await fetch(CONFIG.webhook, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(datos())}); if (!r.ok) throw 0; S.envio = 'bien'; }
+  const d = datos();
+  try { const r = await fetch(CONFIG.webhook, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)}); if (!r.ok) throw 0; S.envio = 'bien'; }
   catch { S.envio = 'mal'; }
+  avisar({enviado:S.envio === 'bien', id:d.id, plan:d.plan});
   guardar(); if (S.paso === 'fin') avisoEnvio();
 }
 function validar() {
@@ -689,6 +707,7 @@ function arrancar(prev) {
   }
   if (S.envio === 'va') S.envio = 'mal';
   pintar();
+  if (EMBED && 'ResizeObserver' in window) new ResizeObserver(() => avisar({alto:Math.ceil($('app').getBoundingClientRect().height)})).observe($('app'));
 }
 const hot = window.claude?.hot;
 if (hot?.ready) hot.ready(arrancar); else arrancar(hot?.data);
