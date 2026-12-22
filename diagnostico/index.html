@@ -527,10 +527,14 @@ function resumen() {
     'Para la reunión:', ...preguntas(r).map(x => '- ' + x)].join('\n');
 }
 function datos() {
-  const c = ctx(), r = recomendar();
+  const c = ctx(), r = recomendar(), g = grupo(), pl = CONFIG.planes[planSugerido(r)], pr = prompt();
   return {fuente:'diagnostico-elevatia', id:S.id, fecha:new Date().toISOString(), nombre:S.nombre, whatsapp:S.wa, empresa:S.negocio, rubro:c.n, tipo:c.tipo, descripcion:S.texto,
     canales:S.canales, personas_al_dia:VOL[S.vol][0], problemas:S.dolores.map(d => DOLOR[d][1](c)[0]), herramienta:HERR[S.her][0], sistema:S.sistema, cuando:CUANDO[S.cuando][0], oferta:S.oferta.trim(), horario:una(S.horario),
-    grupo:grupo()[0], automatizaciones:r.map(x => x.n(c)), plan:CONFIG.planes[planSugerido(r)].nombre, resumen:resumen(), prompt:prompt()};
+    grupo:g[0], automatizaciones:r.map(x => x.n(c)), plan:pl.nombre, resumen:resumen(), prompt:pr,
+    /* lo que sigue arma el correo del equipo, con el mismo orden de la vista «Lo que recibe tu equipo» */
+    grupo_motivo:g[1], plan_precio:pl.precio, plan_nota:pl.nota, origen:origen(), preguntas:preguntas(r),
+    sugeridas:r.map(x => ({nombre:x.n(c), motivo:x.por.replace('Marcaste', 'Marcó').replace('Te escriben', 'Le escriben').replace('con tu tipo', 'con su tipo'), plan:CONFIG.planes[x.p].nombre})),
+    prompt_nota:(/COMPLETAR: /.test(pr) ? 'Antes de usarlo, completa lo que está entre corchetes.' : 'Listo para pegar en el bot.') + aparte(r, c)};
 }
 
 /* ============ PANTALLAS ============ */
