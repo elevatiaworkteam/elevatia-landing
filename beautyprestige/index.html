@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty &amp; Prestige Esthetic · Demo de la asistente de citas</title>
+<meta name="description" content="Demo de la asistente de WhatsApp preparada por ElevatIA para Beauty &amp; Prestige Esthetic.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../bot-demo/estilo.css">
+<style>:root{--fondo:#f4f0e5;--tinta:#1f2a14;--gris:#5d6351;--linea:#d9d5c3;--marca:#4c6f26;--toque:#e3e9cf;--texto:'Montserrat',Arial,sans-serif;--logo:600 26px 'Cormorant Garamond',Georgia,serif;--titulo:500 clamp(36px,3.9vw,60px)/1.02 'Cormorant Garamond',Georgia,serif;--sub:600 26px/1.2 'Cormorant Garamond',Georgia,serif;--track:-.01em}
+.cab .logo img{height:76px;margin:-4px 0}
+.intro{padding-top:0;padding-bottom:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-right:0}
+.intro>div{padding:26px 0}
+.intro p{margin-top:16px}
+h1 em{color:var(--marca)}
+.intro>img{width:100%;height:clamp(240px,25vw,360px);object-fit:cover;object-position:50% 25%;display:block}
+.grupos{display:flex;flex-wrap:wrap;gap:4px 15px;margin:0 0 10px}
+.grupos button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;color:var(--gris);font-weight:500;font-size:14px;cursor:pointer}
+.grupos button[aria-pressed=true]{color:var(--marca);border-color:var(--marca)}
+.cat button{padding:10px 2px;font-size:15px}
+.avatar{overflow:hidden;background:#fff}.avatar img{width:100%;height:100%;display:block}
+.m img{aspect-ratio:4/5;cursor:zoom-in}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);padding-right:clamp(18px,4vw,52px);gap:0}.intro>div{padding:22px 0 18px}.intro>img{height:200px}.cab .logo img{height:64px}.grupos button{padding:12px 0}.cat button{padding:13px 2px}}</style>
+</head>
+<body>
+<header class="cab"><div class="logo"><img src="logo.png" alt="Beauty and Prestige Esthetic"></div><small>Demo preparado por ElevatIA</small></header>
+<section class="intro"><div><h1>De «¿cuánto cuesta el Hydrafacial?» a una <em>cita lista para confirmar.</em></h1><p>La asistente da el precio del catálogo, orienta entre el centro y el servicio a domicilio, y deja la cita solicitada con todos los datos.</p></div><img src="portada.jpg" alt="Imagen de portada del catálogo de Beauty and Prestige"></section>
+
+<main>
+  <section class="col-cat"><h2>Servicios</h2><div class="grupos" id="grupos"></div><ul class="cat" id="cat"></ul><p class="nota">Precios del catálogo 2026, en pesos dominicanos. Toca un servicio para preguntarle a la asistente.</p></section>
+  <section class="chat" aria-label="Conversación de WhatsApp">
+    <div class="chat-cab"><div class="avatar" id="avatar"></div><div><b id="nombre"></b><span id="estado">en línea</span></div><button type="button" id="reiniciar">Empezar de nuevo</button></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="envio" id="forma"><input id="campo" maxlength="600" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Escribe un mensaje"><button id="enviar">Enviar</button></form>
+  </section>
+  <section>
+    <h2>Lo que recibe el equipo</h2>
+    <ol class="etapas" id="etapas"></ol>
+    <dl id="ficha"></dl>
+    <div class="aviso" id="aviso" hidden><b id="avisoT"></b><p id="avisoX"></p></div>
+    <div class="seg" id="seg"><h2>Si el cliente deja de responder</h2><p>La asistente retoma la conversación donde quedó. Conversa un poco y pruébalo.</p><div><button type="button" data-h="24">A las 24 horas</button><button type="button" data-h="72">A las 72 horas</button></div></div>
+  </section>
+</main>
+<footer><p>Los servicios, precios e imágenes salen del catálogo 2026 de Beauty &amp; Prestige Esthetic. Las citas y los avisos de esta página son simulados y no llegan al negocio. Las respuestas las genera un modelo de inteligencia artificial; usa datos de ejemplo.</p></footer>
+<script>window.DEMO = {
+ "id": "esthetic",
+ "prefijo": "BPE",
+ "nombre": "Beauty & Prestige Esthetic",
+ "iniciales": "B",
+ "instruccion": "Escribe como si fueras un cliente. Es un demo: usa datos de ejemplo.",
+ "saludo": "¡Hola! Te atiende la asistente virtual de Beauty & Prestige Esthetic 🌿 ¿Buscas algo para el rostro, un masaje o un tratamiento corporal?",
+ "chips": [
+  "¿Cuánto cuesta el Hydrafacial?",
+  "Quiero un masaje a domicilio",
+  "¿Me envías el catálogo?",
+  "Quiero hacer una cita"
+ ],
+ "campos": [
+  [
+   "servicio",
+   "Servicio"
+  ],
+  [
+   "lugar",
+   "Lugar"
+  ],
+  [
+   "total",
+   "Total"
+  ],
+  [
+   "cita",
+   "Día y turno"
+  ],
+  [
+   "nombre",
+   "Nombre"
+  ],
+  [
+   "telefono",
+   "Teléfono"
+  ]
+ ],
+ "etapas": [
+  "Escribió",
+  "Elige servicio",
+  "Cita completa",
+  "Confirmada"
+ ],
+ "avisoCierre": "Cita solicitada",
+ "catalogo": [
+  [
+   "Hydrafacial",
+   "",
+   "RD$3,000",
+   "Me interesa hydrafacial"
+  ],
+  [
+   "Limpieza profunda",
+   "",
+   "RD$2,500",
+   "Me interesa limpieza profunda"
+  ],
+  [
+   "Eliminación de acné",
+   "",
+   "RD$2,500",
+   "Me interesa eliminación de acné"
+  ],
+  [
+   "Rejuvenecimiento facial",
+   "",
+   "RD$3,500",
+   "Me interesa rejuvenecimiento facial"
+  ],
+  [
+   "Eliminación de melasma",
+   "",
+   "RD$3,500",
+   "Me interesa eliminación de melasma"
+  ],
+  [
+   "Renovación celular (peeling)",
+   "",
+   "RD$2,500",
+   "Me interesa renovación celular (peeling)"
+  ],
+  [
+   "Dermapen",
+   "",
+   "RD$4,000",
+   "Me interesa dermapen"
+  ],
+  [
+   "Foliculitis facial",
+   "",
+   "RD$2,500",
+   "Me interesa foliculitis facial"
+  ],
+  [
+   "Hidralips",
+   "",
+   "RD$1,500",
+   "Me interesa hidralips"
+  ],
+  [
+   "Eliminación de ojeras",
+   "",
+   "RD$2,500",
+   "Me interesa eliminación de ojeras"
+  ],
+  [
+   "Post operatorio facial",
+   "",
+   "RD$2,000",
+   "Me interesa post operatorio facial"
+  ],
+  [
+   "Plasma pen",
+   "",
+   "RD$4,000",
+   "Me interesa plasma pen"
+  ],
+  [
+   "Yoga facial",
+   "",
+   "RD$1,000",
+   "Me interesa yoga facial"
+  ],
+  [
+   "Dermapen capilar",
+   "",
+   "RD$2,500",
+   "Me interesa dermapen capilar"
+  ],
+  [
+   "Masaje post operatorio",
+   "",
+   "RD$3,000",
+   "Me interesa masaje post operatorio"
+  ],
+  [
+   "Drenaje linfático",
+   "",
+   "RD$2,500",
+   "Me interesa drenaje linfático"
+  ],
+  [
+   "Masaje deportivo",
+   "",
+   "RD$3,000",
+   "Me interesa masaje deportivo"
+  ],
+  [
+   "Masaje reductor",
+   "",
+   "RD$3,000",
+   "Me interesa masaje reductor"
+  ],
+  [
+   "Masaje reafirmante",
+   "",
+   "RD$2,500",
+   "Me interesa masaje reafirmante"
+  ],
+  [
+   "Masaje relajante",
+   "",
+   "RD$2,500",
+   "Me interesa masaje relajante"
+  ],
+  [
+   "Eliminación de celulitis",
+   "",
+   "RD$2,500",
+   "Me interesa eliminación de celulitis"
+  ],
+  [
+   "Masaje antiestrés",
+   "",
+   "RD$3,000",
+   "Me interesa masaje antiestrés"
+  ],
+  [
+   "Masaje podal",
+   "",
+   "RD$2,000",
+   "Me interesa masaje podal"
+  ],
+  [
+   "Piernas cansadas",
+   "",
+   "RD$2,000",
+   "Me interesa piernas cansadas"
+  ],
+  [
+   "Exfoliación corporal",
+   "",
+   "RD$3,000",
+   "Me interesa exfoliación corporal"
+  ],
+  [
+   "Chocoterapia",
+   "",
+   "RD$3,000",
+   "Me interesa chocoterapia"
+  ],
+  [
+   "Parafina",
+   "",
+   "RD$3,000",
+   "Me interesa parafina"
+  ],
+  [
+   "Envoltura de algas marinas",
+   "",
+   "RD$4,000",
+   "Me interesa envoltura de algas marinas"
+  ],
+  [
+   "Hidratación de manos",
+   "",
+   "RD$1,500",
+   "Me interesa hidratación de manos"
+  ],
+  [
+   "Hidratación de pies",
+   "",
+   "RD$2,000",
+   "Me interesa hidratación de pies"
+  ],
+  [
+   "Embellecimiento de glúteos",
+   "",
+   "RD$3,000",
+   "Me interesa embellecimiento de glúteos"
+  ],
+  [
+   "Foliculitis corporal",
+   "",
+   "RD$3,000",
+   "Me interesa foliculitis corporal"
+  ],
+  [
+   "Depilación con cera",
+   "",
+   "desde RD$800",
+   "Me interesa depilación con cera"
+  ],
+  [
+   "Manicure",
+   "",
+   "RD$1,500",
+   "Me interesa manicure"
+  ],
+  [
+   "Blanqueamiento de axilas",
+   "",
+   "RD$1,500",
+   "Me interesa blanqueamiento de axilas"
+  ],
+  [
+   "Masaje relajante",
+   "",
+   "RD$3,500",
+   "Me interesa masaje relajante a domicilio"
+  ],
+  [
+   "Masaje descontracturante",
+   "",
+   "RD$4,000",
+   "Me interesa masaje descontracturante a domicilio"
+  ],
+  [
+   "Masaje post operatorio",
+   "",
+   "RD$3,500",
+   "Me interesa masaje post operatorio a domicilio"
+  ],
+  [
+   "Masaje reductor",
+   "",
+   "RD$3,500",
+   "Me interesa masaje reductor a domicilio"
+  ],
+  [
+   "Limpieza facial",
+   "",
+   "RD$5,000",
+   "Me interesa limpieza facial a domicilio"
+  ],
+  [
+   "Exfoliación corporal",
+   "",
+   "RD$4,000",
+   "Me interesa exfoliación corporal a domicilio"
+  ],
+  [
+   "Pedicure",
+   "",
+   "RD$2,000",
+   "Me interesa pedicure a domicilio"
+  ],
+  [
+   "Manicure",
+   "",
+   "RD$1,500",
+   "Me interesa manicure a domicilio"
+  ]
+ ],
+ "fotos": {
+  "faciales": "faciales.jpg",
+  "masajes": "masajes.jpg",
+  "corporales": "corporales.jpg",
+  "domicilio": "domicilio.jpg"
+ }
+};</script>
+<script src="../bot-demo/motor.js"></script>
+<script>
+// Pestañas del catálogo: [rótulo, cuántos servicios trae], en el mismo orden de DEMO.catalogo
+(() => {
+  const grupos = [["Faciales", 14], ["Masajes", 10], ["Corporales", 11], ["A domicilio", 8]];
+  const filas = [...document.querySelectorAll('#cat li')], caja = document.getElementById('grupos');
+  let desde = 0;
+  grupos.forEach(([rotulo, n]) => {
+    const ini = desde, fin = desde += n, b = document.createElement('button');
+    b.type = 'button'; b.textContent = rotulo;
+    b.onclick = () => {
+      filas.forEach((li, i) => li.hidden = i < ini || i >= fin);
+      [...caja.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    };
+    caja.append(b);
+  });
+  caja.firstChild.click();
+  const i = new Image(); i.src = 'logo.png'; i.alt = '';
+  document.getElementById('avatar').replaceChildren(i);
+  document.getElementById('msgs').addEventListener('click', e => { if (e.target.tagName === 'IMG') open(e.target.src, '_blank', 'noopener'); });
+})();
+</script>
+</body>
+</html>

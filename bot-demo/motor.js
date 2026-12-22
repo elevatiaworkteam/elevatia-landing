@@ -96,7 +96,7 @@
   function reiniciar() {
     S = { hist: [], ficha: {}, carrito: [], codigo: nuevoCodigo(), ocupado: false, etapa: 'nuevo' };
     $('#msgs').textContent = ''; $('#aviso').hidden = true; $('#chips').hidden = false; $('#campo').value = '';
-    $('#msgs').append(nodo('div', 'sep', 'Escriba como si fuera un cliente. Es un demo: use datos de ejemplo.'));
+    $('#msgs').append(nodo('div', 'sep', D.instruccion || 'Escriba como si fuera un cliente. Es un demo: use datos de ejemplo.'));
     burbuja(D.saludo, 'bot');
     pintarFicha({}); pintarEtapa('nuevo'); ocupado(false);
   }
