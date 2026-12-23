@@ -21,10 +21,11 @@
       return n;
     } catch (e) { return 0; }
   }
-  function burbuja(texto, quien, foto) {
+  function burbuja(texto, quien, foto, boton) {
     const b = nodo('div', 'm ' + quien);
     if (foto) { const i = nodo('img'); i.src = foto; i.alt = 'Imagen enviada por el asistente'; i.onload = bajar; i.onerror = () => i.remove(); b.append(i); }
     b.append(texto, nodo('i', '', hora()));
+    if (boton) { const a = nodo('a', 'ir', boton[0]); a.href = boton[1]; a.target = '_blank'; a.rel = 'noopener'; b.append(a); }
     $('#msgs').append(b); bajar();
   }
   function pintarFicha(nueva) {
@@ -67,15 +68,15 @@
     if (turno !== S) return false; // reiniciaron mientras respondía
     esc.remove();
     if (!r) { $('#msgs').append(nodo('div', 'sep', motivo)); bajar(); ocupado(false); return false; }
-    burbuja(r.respuesta, 'bot', r.foto && D.fotos ? D.fotos[r.foto] : '');
+    burbuja(r.respuesta, 'bot', r.foto && D.fotos ? D.fotos[r.foto] : '', r.boton && D.botones ? D.botones[r.boton] : null);
     if (extra.mensaje) S.hist.push({ rol: 'cliente', texto: extra.mensaje });
-    S.hist.push({ rol: 'bot', texto: r.respuesta + (r.foto ? ' [foto enviada: ' + r.foto + ']' : '') });
+    S.hist.push({ rol: 'bot', texto: r.respuesta + (r.foto ? ' [foto enviada: ' + r.foto + ']' : '') + (r.boton ? ' [botón enviado: ' + r.boton + ']' : '') });
     S.carrito = r.carrito || [];
-    const yaCerrado = S.etapa === 'cerrado';
+    const yaCerrado = S.etapa === 'cerrado' && !D.sigueAbierto; // sigueAbierto: la conversación puede cambiar después del cierre
     pintarFicha({ ...S.ficha, ...r.ficha });
     pintarEtapa(yaCerrado ? 'cerrado' : r.etapa);
     if (r.resumen && !yaCerrado) {
-      $('#avisoT').textContent = r.etapa === 'cerrado' ? D.avisoCierre + ' · ' + S.codigo : 'Pasa a una persona del equipo';
+      $('#avisoT').textContent = D.tituloAviso ? D.tituloAviso(r) : r.etapa === 'cerrado' ? D.avisoCierre + ' · ' + S.codigo : 'Pasa a una persona del equipo';
       $('#avisoX').textContent = r.resumen; $('#aviso').hidden = false;
     }
     ocupado(false);
